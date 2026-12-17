@@ -1,0 +1,30 @@
+{
+  "start_time": "08:00",
+  "start_date": "2026-12-10",
+  "channel_id": 1578652318843535420,
+  "last_reset_key": null,
+  "notified": [],
+  "schedules": {
+    "กล่องพิเศษ": {
+      "first": 67,
+      "interval": 67
+    },
+    "จุดขายสารสกัด": {
+      "first": 30,
+      "interval": 60
+    },
+    "กล่องลูป": {
+      "first": 60,
+      "interval": 120
+    },
+    "กล่องเทียร์": {
+      "first": 30,
+      "interval": 51
+    },
+    "กล่อง All": {
+      "first": 50,
+      "interval": 71
+    }
+  },
+  "discord_retry_until": 1796883456.0
+}

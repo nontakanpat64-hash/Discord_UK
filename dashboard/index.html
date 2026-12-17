@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>UNKNOWN · Country Timer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Kanit:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--bg:#090909;--panel:#171717;--panel2:#222;--silver:#d8d6d0;--text:#f5f4f0;--muted:#aaa79f;--line:rgba(255,255,255,.22);--past:#aaa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:'Kanit','Segoe UI',Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.10),transparent 42%),linear-gradient(135deg,#050505,#171717 58%,#090909)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.05) 4px)}
+.wrap{max-width:1500px;margin:auto;padding:22px 20px 36px}
+.masthead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:22px;align-items:center;min-height:210px;padding:26px 30px;margin-bottom:16px;background:linear-gradient(112deg,#f4f3ee 0%,#e7e5de 62%,#d9d7d0 100%);border:1px solid #aaa79f;border-radius:2px;box-shadow:0 16px 42px rgba(0,0,0,.35);overflow:hidden;color:#101010}
+.masthead:before{content:"";position:absolute;right:115px;top:-88px;width:390px;height:390px;background:url('/assets/uk-mark.png') center/contain no-repeat;opacity:.075;pointer-events:none}
+.masthead:after{content:"";position:absolute;left:30px;right:30px;bottom:0;height:1px;background:linear-gradient(90deg,#111,rgba(0,0,0,.15),transparent)}
+.brand-kicker{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#55534e;margin-bottom:10px}
+.brand-title{font-family:'Cinzel',serif;font-weight:800;font-size:clamp(34px,6vw,64px);line-height:1;letter-spacing:.09em;margin:0;color:#080808;text-shadow:1px 1px 0 #aaa}
+.brand-rule{width:min(360px,90%);height:1px;background:#333;margin:15px 0 12px}
+.brand-sub{font-size:15px;color:#24231f;margin:0}.brand-desc{font-size:11px;color:#65625b;margin-top:6px;letter-spacing:.1em}
+.brand-copy,.logo-frame{position:relative;z-index:1}.logo-frame{justify-self:end;width:118px;height:118px;display:flex;align-items:center;justify-content:center;overflow:hidden}.logo-frame img{height:100%;width:100%;object-fit:contain;filter:brightness(0) contrast(1.2)}
+.clock-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#f7f6f1;padding:15px 19px;margin-bottom:13px;border:1px solid rgba(255,255,255,.26);border-left:4px solid #eee;border-radius:2px;background:linear-gradient(110deg,#242424,#0b0b0b)}
+.clock-label{font-family:'Cinzel',serif;font-size:11px;letter-spacing:.16em;color:#c9c7c0}.clock{text-align:right;color:#c9c7c0;font-size:12px;line-height:1.8}.clock strong{display:block;color:#fff;font-size:25px;letter-spacing:.06em;font-variant-numeric:tabular-nums;font-family:'IBM Plex Mono',monospace}
+.bot-status{display:flex;align-items:center;gap:9px;margin:0 0 13px;padding:10px 13px;border:1px solid #55534e;background:#151515;color:#e8e6df;font-size:13px}
+.bot-status .dot{width:8px;height:8px;border-radius:50%;background:#aaa;box-shadow:0 0 8px currentColor}
+.bot-status.online{border-color:#466d51;color:#bce6c5}.bot-status.online .dot{background:#6fda89}
+.bot-status.offline{border-color:#8a6337;color:#f1c58e}.bot-status.offline .dot{background:#e7a34c}
+.audio-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}.audio-btn{background:#efeee9;border:1px solid #aaa79f;border-radius:2px;color:#111;padding:9px 14px;font-family:'Kanit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 #777;transition:.15s}.audio-btn:hover{transform:translateY(-1px)}.audio-status{color:#c9c7c0;font-size:12px}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}.pill{background:#171717;border:1px solid #55534e;border-radius:2px;padding:8px 12px;color:#cccac2;font-size:12px}.pill b{color:#fff;font-weight:600}
+.section-heading{display:flex;align-items:center;gap:12px;color:#f1f0eb;margin:22px 0 12px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:.2em}.section-heading:before,.section-heading:after{content:"";height:1px;background:linear-gradient(90deg,transparent,#aaa79f);flex:1}
+.grid{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.grid:before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;width:min(62vw,650px);height:min(62vw,650px);transform:translate(-50%,-50%);background:url('/assets/uk-mark.png') center/contain no-repeat;opacity:.065;filter:invert(1)}
+.card{position:relative;z-index:1;overflow:hidden;min-width:0;min-height:220px;padding:17px 16px 15px;background:linear-gradient(145deg,#171717,#090909);border:1px solid rgba(255,255,255,.22);border-radius:17px;box-shadow:0 8px 24px rgba(0,0,0,.30)}
+.card:before{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.08);pointer-events:none}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.card h2{font-size:16px;margin:0;font-weight:600;color:#fff}.next-time{font-size:12px;color:#d0cec7;font-variant-numeric:tabular-nums}
+.countdown{font-family:'IBM Plex Mono',monospace;font-size:clamp(27px,3.5vw,36px);font-weight:600;letter-spacing:.04em;margin:10px 0;color:#fff;font-variant-numeric:tabular-nums}
+.bar{height:5px;background:rgba(255,255,255,.17);overflow:hidden;margin-bottom:12px;border-radius:99px}.bar span{display:block;height:100%;width:0;background:#f5f5f5;transition:width .4s;border-radius:99px}
+.event-list{position:relative;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:0;background:transparent;border:0;border-radius:0}
+.event-head{display:none}
+.event-row{display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.035);color:#f1f1f1;font-family:'IBM Plex Mono','Kanit',monospace;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.event-row.past{opacity:.35;color:#aaa}.event-row.active{background:#f5f5f5;color:#111;border-color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(255,255,255,.12)}
+.event-empty{color:#c9c9c9;font-size:12px;padding:6px 0}
+.empty{padding:30px 18px;text-align:center;border:1px dashed #777;border-radius:2px;color:#e5e3dc;grid-column:1/-1}
+footer{margin-top:22px;color:#aaa79f;font-family:'Cinzel',serif;font-size:10px;letter-spacing:.15em;text-align:center}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:760px){.grid{grid-template-columns:1fr}.masthead{grid-template-columns:1fr 100px;padding:20px}.logo-frame{width:92px;height:92px}}
+@media(max-width:520px){.wrap{padding:12px 10px 24px}.masthead{grid-template-columns:1fr 72px;gap:8px;padding:22px 16px;min-height:160px}.logo-frame{justify-self:end;width:68px;height:68px}.brand-copy{text-align:left}.brand-rule{margin:13px 0}.clock-panel{align-items:flex-start;flex-direction:column}.clock{text-align:left}.card{padding:14px 12px}.event-list{padding:8px}.event-row{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="brand-copy"><div class="brand-kicker">A crew · A name · A legacy</div><h1 class="brand-title">UNKNOWN</h1><div class="brand-rule"></div><p class="brand-sub">กิจกรรมเมือง Private · แก๊ง Unknown</p><div class="brand-desc">COUNTRY TIMER · OFFICIAL DASHBOARD</div></div>
+  <div class="logo-frame"><img src="/assets/uk-mark.png" alt="โลโก้ UK แก๊ง UNKNOWN"></div>
+</header>
+<div class="clock-panel"><div><div class="clock-label">UNKNOWN · LIVE OPERATION</div><div style="font-size:13px;color:#d2cfc6;margin-top:6px">ติดตามทุกกิจกรรมในหน้าเดียว</div></div><div class="clock"><span>เวลาประเทศไทย</span><strong id="liveClock">--:--:--</strong><span id="liveDate">กำลังโหลด...</span></div></div>
+<div class="bot-status offline" id="botStatus"><span class="dot"></span><span>กำลังตรวจสอบการเชื่อมต่อ Discord...</span></div>
+<div class="audio-controls"><button class="audio-btn" id="audioToggle" type="button">🔊 เปิดเสียงประกาศ</button><button class="audio-btn" id="audioTest" type="button">▶ ทดสอบเสียง</button><span class="audio-status" id="audioStatus">กำลังตรวจหาเสียงภาษาไทย...</span></div>
+<div class="summary"><div class="pill">เวลาเปิดประเทศ <b id="startInfo">ยังไม่ได้ตั้งค่า</b></div><div class="pill">ตัดรอบถัดไป <b id="resetInfo">—</b></div><div class="pill">อัปเดตอัตโนมัติ <b>ทุก 5 วินาที</b></div></div>
+<div class="section-heading">ACTIVITY SCHEDULE</div>
+<main class="grid" id="cards"><div class="empty">กำลังโหลดตารางเวลา...</div></main>
+<footer>UNKNOWN · EST. IN SHADOW · THAILAND TIME (UTC+7)</footer>
+</div>
+<script>
+let latestData=null;
+let speechEnabled=false;
+const spokenAlerts=new Set();
+let thaiVoices=[];
+let selectedThaiVoice=null;
+function loadThaiVoices(){
+  if(!('speechSynthesis' in window)) return [];
+  thaiVoices=window.speechSynthesis.getVoices().filter(v=>v.lang&&/^th([_-]|$)/i.test(v.lang));
+  const female=thaiVoices.find(v=>/premwadee|kanya|female|หญิง|เพศหญิง/i.test(v.name));
+  selectedThaiVoice=female||thaiVoices[0]||null;
+  return thaiVoices;
+}
+function waitForThaiVoices(timeoutMs=2500){
+  return new Promise(resolve=>{
+    const found=loadThaiVoices();
+    if(found.length){resolve(found);return;}
+    let done=false;
+    const finish=()=>{if(done)return;done=true;clearTimeout(timer);window.speechSynthesis.removeEventListener?.('voiceschanged',onChanged);resolve(loadThaiVoices());};
+    const onChanged=()=>{if(loadThaiVoices().length)finish();};
+    const timer=setTimeout(finish,timeoutMs);
+    window.speechSynthesis.addEventListener?.('voiceschanged',onChanged);
+    // Older browsers expose only the onvoiceschanged property.
+    const previous=window.speechSynthesis.onvoiceschanged;
+    window.speechSynthesis.onvoiceschanged=()=>{if(typeof previous==='function')previous();onChanged();};
+  });
+}
+function setAudioStatus(message){
+  const el=document.getElementById('audioStatus');
+  if(el) el.textContent=message;
+}
+function speakThai(text, force=false){
+  if((!speechEnabled&&!force)||!('speechSynthesis' in window)) return false;
+  loadThaiVoices();
+  if(!selectedThaiVoice){
+    setAudioStatus('ไม่พบเสียงภาษาไทยในเบราว์เซอร์ · ติดตั้งเสียงภาษาไทยใน Windows แล้วเปิด Chrome ใหม่');
+    return false;
+  }
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='th-TH';
+  utterance.voice=selectedThaiVoice;
+  utterance.rate=0.92;
+  utterance.pitch=1.12;
+  utterance.onstart=()=>setAudioStatus(`กำลังพูดภาษาไทย · ${selectedThaiVoice.name} (${selectedThaiVoice.lang})`);
+  utterance.onerror=(event)=>setAudioStatus(`เสียงภาษาไทยเล่นไม่สำเร็จ (${event.error||'unknown'})`);
+  utterance.onend=()=>setAudioStatus(`พร้อมใช้งาน · ${selectedThaiVoice.name} (${selectedThaiVoice.lang})`);
+  window.speechSynthesis.speak(utterance);
+  return true;
+}
+function checkSpeechAlerts(){
+  if(!speechEnabled||!latestData||!Array.isArray(latestData.categories)) return;
+  const now=Math.floor(Date.now()/1000);
+  for(const cat of latestData.categories){
+    for(const event of (cat.events||[])){
+      const remaining=Number(event.timestamp)-now;
+      const key=`${cat.name}|${event.round}|${event.timestamp}`;
+      if(remaining>=295&&remaining<=300&&!spokenAlerts.has(`5|${key}`)){
+        spokenAlerts.add(`5|${key}`);
+        speakThai(`แจ้งเตือนค่ะ อีก 5 นาที ${cat.name} รอบที่ ${event.round} จะเริ่มแล้วค่ะ เตรียมตัวให้พร้อมนะคะ`);
+      }
+      if(remaining>=-2&&remaining<=2&&!spokenAlerts.has(`0|${key}`)){
+        spokenAlerts.add(`0|${key}`);
+        speakThai(`ขณะนี้ถึงเวลากิจกรรม ${cat.name} รอบที่ ${event.round} แล้วค่ะ`);
+      }
+    }
+  }
+}
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged=()=>{
+    const voices=loadThaiVoices();
+    if(voices.length) setAudioStatus(`พบเสียงภาษาไทย ${voices.length} เสียง · เลือก ${selectedThaiVoice.name}`);
+    else setAudioStatus('ยังไม่พบเสียงภาษาไทย · ติดตั้ง Thai Speech ใน Windows');
+  };
+  loadThaiVoices();
+  waitForThaiVoices().then(voices=>{
+    if(voices.length) setAudioStatus(`พบเสียงภาษาไทย ${voices.length} เสียง · เลือก ${selectedThaiVoice.name}`);
+    else setAudioStatus('ไม่พบเสียงภาษาไทย · กรุณาติดตั้งเสียงภาษาไทยใน Windows');
+  });
+}else{
+  setAudioStatus('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง');
+}
+document.getElementById('audioTest').addEventListener('click',async()=>{
+  if(!('speechSynthesis' in window)){
+    setAudioStatus('เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const voices=await waitForThaiVoices();
+  if(!voices.length){
+    setAudioStatus('ไม่พบเสียงภาษาไทย จึงหยุดทดสอบเพื่อไม่ให้อ่านเป็นภาษาอังกฤษ · ติดตั้ง Thai Speech ใน Windows แล้วเปิด Chrome ใหม่');
+    return;
+  }
+  speakThai('ทดสอบเสียงค่ะ ระบบประกาศกิจกรรม Country Timer พร้อมใช้งานแล้วค่ะ อีก 5 นาทีจะเริ่มกิจกรรม และเมื่อถึงเวลาจะมีเสียงแจ้งเตือนค่ะ', true);
+});
+document.getElementById('audioToggle').addEventListener('click',async()=>{
+  const button=document.getElementById('audioToggle');
+  if(!speechEnabled){
+    const voices=await waitForThaiVoices();
+    if(!voices.length){
+      setAudioStatus('ยังเปิดเสียงไม่ได้ เพราะไม่พบเสียงภาษาไทย · ติดตั้ง Thai Speech ใน Windows ก่อน');
+      return;
+    }
+    speechEnabled=true;
+    button.textContent='🔇 ปิดเสียงประกาศ';
+    speakThai('เปิดระบบเสียงประกาศกิจกรรมแล้วค่ะ');
+    setAudioStatus(`เปิดเสียงภาษาไทยแล้ว · ${selectedThaiVoice.name}`);
+  }else{
+    speechEnabled=false;
+    button.textContent='🔊 เปิดเสียงประกาศ';
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setAudioStatus('ปิดเสียงประกาศ');
+  }
+});
+const pad=n=>String(n).padStart(2,'0');
+function fmtDuration(sec){
+  sec=Math.max(0,Math.floor(sec));
+  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+  return h>0?`${h}:${pad(m)}:${pad(s)}`:`${pad(m)}:${pad(s)}`;
+}
+function localDate(ts){return new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(ts*1000))}
+function render(data){
+  latestData=data;
+  const status=document.getElementById('botStatus');
+  if(status){
+    const online=Boolean(data.bot_online);
+    status.className='bot-status '+(online?'online':'offline');
+    status.innerHTML='<span class="dot"></span><span>'+(online?'บอท Discord ออนไลน์ · ระบบตารางพร้อมใช้งาน':(data.message||'บอท Discord ยังไม่เชื่อมต่อ · Dashboard ยังเปิดใช้งานได้'))+'</span>';
+  }
+  document.getElementById('startInfo').textContent=data.start_time?`${data.start_time} น. · ${data.start_date}`:'ยังไม่ได้ตั้งค่า';
+  document.getElementById('resetInfo').textContent=data.reset_label||'—';
+  const root=document.getElementById('cards');
+  if(!data.bot_online){
+    root.innerHTML='<div class="empty">Dashboard ยังทำงานอยู่ แต่กำลังรอการเชื่อมต่อ Discord เมื่อบอทออนไลน์ ตารางกิจกรรมจะกลับมาแสดงโดยอัตโนมัติ</div>';return;
+  }
+  if(!data.categories||!data.categories.length){
+    root.innerHTML='<div class="empty">ยังไม่มีตารางเวลา กรุณาใช้คำสั่ง <b>/เปิดประเทศ</b> ใน Discord ก่อน</div>';return;
+  }
+  root.innerHTML=data.categories.map((cat,i)=>{
+    const upcoming=cat.upcoming;
+    const past=cat.events.filter(e=>e.timestamp<data.now_timestamp).length;
+    const nextText=upcoming?upcoming.time:'ครบทุก รอบแล้ว';
+    const countText=upcoming?fmtDuration(upcoming.timestamp-data.now_timestamp):'--:--';
+    const prev=cat.previous?cat.previous.timestamp:(data.start_time?Math.floor(new Date(data.start_date+'T'+data.start_time+':00+07:00').getTime()/1000):data.now_timestamp);
+    const span=upcoming?Math.max(1,upcoming.timestamp-prev):1;
+    const progress=upcoming?Math.min(100,Math.max(0,((data.now_timestamp-prev)/span)*100)):100;
+    const rows=cat.events.map(e=>{
+      const cls=e.timestamp<data.now_timestamp?'past':(upcoming&&e.round===upcoming.round?'active':'');
+      return `<span class="event-row ${cls}">${e.time}</span>`;
+    }).join('');
+    return `<section class="card">
+      <div class="card-top"><h2>${cat.name}</h2><span class="next-time">${nextText}</span></div>
+      <div class="countdown">${countText}</div>
+      <div class="bar"><span style="width:${progress}%"></span></div>
+      <div class="event-list">
+        ${rows||'<div class="event-empty">ไม่มีรอบในช่วงนี้</div>'}
+      </div>
+    </section>`;
+  }).join('');
+}
+function tick(){
+  const now=new Date();
+  document.getElementById('liveClock').textContent=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+  document.getElementById('liveDate').textContent=new Intl.DateTimeFormat('th-TH',{timeZone:'Asia/Bangkok',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+  if(latestData){
+    latestData.now_timestamp=Math.floor(Date.now()/1000);
+    checkSpeechAlerts();
+    // Update countdown and active states smoothly between API refreshes.
+    render(latestData);
+  }
+}
+async function refresh(){
+  try{const res=await fetch('/api/state',{cache:'no-store'});if(!res.ok)throw new Error('API');render(await res.json());}
+  catch(e){document.getElementById('cards').innerHTML='<div class="empty">เชื่อมต่อบอทไม่ได้ กำลังลองใหม่...</div>';}
+}
+refresh();setInterval(refresh,5000);setInterval(tick,1000);tick();
+</script>
+</body>
+</html>
